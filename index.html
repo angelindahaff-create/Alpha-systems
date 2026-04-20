@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Farmacia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>💊 Fármacos</h2>
+        <button onclick="showSection('dashboard')">📊 Dashboard</button>
+        <button onclick="showSection('productos')">📦 Productos</button>
+        <button onclick="showSection('facturas')">🧾 Facturas</button>
+        <button onclick="showSection('clientes')">👥 Clientes</button>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+
+        <!-- ================= DASHBOARD ================= -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-wrapper">
+
+                <!-- STATS -->
+                <div class="cards">
+                    <div class="card">
+                        📄 Total Facturas
+                        <h2 id="totalFacturas">0</h2>
+                    </div>
+                    <div class="card">
+                        👥 Clientes
+                        <h2 id="clientes">0</h2>
+                    </div>
+                    <div class="card">
+                        💰 Ingresos
+                        <h2 id="ingresos">$0</h2>
+                    </div>
+                    <div class="card">
+                        📈 Este Mes
+                        <h2>+12%</h2>
+                    </div>
+                </div>
+
+                <!-- ACCIONES RÁPIDAS -->
+                <div class="quick-actions">
+                    <h3>⚡ Acciones Rápidas</h3>
+                    <div class="actions">
+                        <button onclick="showSection('facturas')">➕ Nueva Factura</button>
+                        <button onclick="showSection('clientes')">👥 Ver Clientes</button>
+                        <button onclick="showSection('facturas')">🧾 Todas las Facturas</button>
+                    </div>
+                </div>
+
+                <!-- FACTURAS RECIENTES -->
+                <div class="recent-box">
+                    <h3>📄 Facturas Recientes</h3>
+
+                    <div class="invoice-card">
+                        <div class="left">
+                            <strong>María García</strong>
+                            <small>2026-04-05</small>
+                        </div>
+                        <div class="right">
+                            <div class="price">$125.000</div>
+                            <div class="status paid">Pagada</div>
+                        </div>
+                    </div>
+
+                    <div class="invoice-card">
+                        <div class="left">
+                            <strong>Juan Pérez</strong>
+                            <small>2026-04-04</small>
+                        </div>
+                        <div class="right">
+                            <div class="price">$89.000</div>
+                            <div class="status pending">Pendiente</div>
+                        </div>
+                    </div>
+
+                    <div class="invoice-card">
+                        <div class="left">
+                            <strong>Ana López</strong>
+                            <small>2026-04-03</small>
+                        </div>
+                        <div class="right">
+                            <div class="price">$210.000</div>
+                            <div class="status paid">Pagada</div>
+                        </div>
+                    </div>
+
+                    <div class="invoice-card">
+                        <div class="left">
+                            <strong>Carlos Ruiz</strong>
+                            <small>2026-03-28</small>
+                        </div>
+                        <div class="right">
+                            <div class="price">$65.000</div>
+                            <div class="status overdue">Vencida</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PRODUCTOS ================= -->
+        <section id="productos" class="section">
+            <h1>📦 Productos</h1>
+
+            <div class="form">
+                <input id="name" placeholder="Nombre">
+                <input id="price" type="number" step="100" placeholder="Precio">
+                <input id="stock" type="number" step="1" placeholder="Stock">
+                <button onclick="addProduct()">Agregar</button>
+            </div>
+
+            <div id="productList" class="products-grid"></div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <h3>💊 Paracetamol 500mg</h3>
+                    <p>Analgésico para dolor y fiebre</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$5.000</div>
+                        <div class="stock-box">Stock: 25</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Paracetamol 500mg', 5000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Ibuprofeno 400mg</h3>
+                    <p>Antiinflamatorio y dolor muscular</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$5.000</div>
+                        <div class="stock-box">Stock: 12</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Ibuprofeno 400mg', 5000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Amoxicilina 500mg</h3>
+                    <p>Antibiótico de amplio espectro</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$7.500</div>
+                        <div class="stock-box">Stock: 18</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Amoxicilina 500mg', 7500)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Loratadina 10mg</h3>
+                    <p>Antialérgico para rinitis</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$6.000</div>
+                        <div class="stock-box">Stock: 40</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Loratadina 10mg', 6000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Omeprazol 20mg</h3>
+                    <p>Protector gástrico</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$2.000</div>
+                        <div class="stock-box">Stock: 5</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Omeprazol 20mg', 2000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Diclofenaco 50mg</h3>
+                    <p>Dolor e inflamación fuerte</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$8.000</div>
+                        <div class="stock-box">Stock: 24</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Diclofenaco 50mg', 8000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Aceptaminofen 40mg</h3>
+                    <p>Dolor y malestares</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$4.000</div>
+                        <div class="stock-box">Stock: 24</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Aceptaminofen 40mg', 4000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Naproxeno 500mg</h3>
+                    <p>Inflamación</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$4.500</div>
+                        <div class="stock-box">Stock: 14</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Naproxeno 500mg', 4500)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Mareol 50mg</h3>
+                    <p>Mareo</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$2.400</div>
+                        <div class="stock-box">Stock: 2</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Mareol 50mg', 2400)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Aspirinita 500mg</h3>
+                    <p>Dolor en el pecho</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$1.800</div>
+                        <div class="stock-box">Stock: 4</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Aspirinita 500mg', 1800)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Ampicilina 500mg</h3>
+                    <p>Infecciones</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$10.000</div>
+                        <div class="stock-box">Stock: 16</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Ampicilina 500mg', 10000)">Comprar</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>💊 Sulfrato Ferroso 500mg</h3>
+                    <p>Vitamina</p>
+                    <div class="info-boxes">
+                        <div class="price-box">$14.000</div>
+                        <div class="stock-box">Stock: 45</div>
+                    </div>
+                    <button class="buy-btn" onclick="openBuyForm('Sulfrato Ferroso 500mg', 14000)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FACTURAS ================= -->
+        <section id="facturas" class="section">
+            <h1>🧾 Facturas</h1>
+            <div id="invoiceList"></div>
+        </section>
+
+        <!-- ================= CLIENTES ================= -->
+        <section id="clientes" class="section">
+            <h1>👥 Clientes</h1>
+            <div id="clientList"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL COMPRA -->
+<div id="buyModal" class="modal">
+    <div class="modal-content">
+        <h2>🧾 Confirmar Compra</h2>
+        <p id="productSelected"></p>
+        <input id="fullName" placeholder="Nombre completo">
+        <input id="cedula" placeholder="Número de cédula">
+        <input id="phone" placeholder="Número de teléfono">
+        <input id="email" placeholder="Correo electrónico">
+        <input id="money" type="number" min="100" step="100" placeholder="Dinero entregado">
+        <div class="modal-actions">
+            <button type="button" onclick="closeModal()" class="cancel">Cancelar</button>
+            <button type="button" onclick="confirmPurchase()" class="confirm">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
